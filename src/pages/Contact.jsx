@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, defaultTransition } from "../lib/motion";
 import SectionHeading from "../components/SectionHeading";
+import { site } from "../data/site";
 
 const contactMethods = [
   {
@@ -26,7 +27,7 @@ const contactMethods = [
     label: "LinkedIn",
     value: "zohaib-ghous",
     href: "https://www.linkedin.com/in/zohaib-ghous/",
-    description: "My CV and work history.",
+    description: "Work history and professional profile.",
     external: true,
   },
 ];
@@ -80,6 +81,14 @@ function Contact() {
           Open to <span className="text-heading">junior software engineer</span> roles and
           graduate programmes. Based in Manchester. Happy with remote or hybrid work.
         </p>
+        <a
+          href={site.cv}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-light transition-colors hover:text-accent"
+        >
+          Download CV ↗
+        </a>
       </motion.div>
     </div>
   );

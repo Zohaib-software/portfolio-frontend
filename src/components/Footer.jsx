@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { fadeUp, defaultTransition } from "../lib/motion";
+import { site } from "../data/site";
 
 const socialLinks = [
   { label: "Email", href: "mailto:Zohaibghous2004@hotmail.com" },
   { label: "GitHub", href: "https://github.com/Zohaib-software", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/zohaib-ghous/", external: true },
+  { label: "CV", href: site.cv, external: true },
 ];
 
 function Footer() {

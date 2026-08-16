@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "../data/projects";
 import { fadeUp, staggerContainer, defaultTransition } from "../lib/motion";
 import TechBadge from "../components/TechBadge";
+import VideoModal from "../components/VideoModal";
+import { resolveDemoVideo } from "../lib/video";
 
 function DetailSection({ title, items }) {
   if (!items?.length) return null;
@@ -29,6 +32,7 @@ function DetailSection({ title, items }) {
 function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   if (!project) {
     return (
@@ -41,7 +45,10 @@ function ProjectDetail() {
     );
   }
 
-  const hasLinks = project.github?.length > 0 || project.demo;
+  const demoVideo = resolveDemoVideo(project.demoVideoId);
+
+  const hasLinks =
+    project.github?.length > 0 || project.demo || demoVideo;
   const futureSections = [
     { title: "Future Improvements", items: project.futureFeatures },
     { title: "Future Challenges", items: project.futureChallenges },
@@ -109,6 +116,24 @@ function ProjectDetail() {
             transition={defaultTransition}
             className="mt-6 flex flex-wrap gap-3"
           >
+            {demoVideo && (
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-light"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                Watch Demo
+              </button>
+            )}
             {project.github?.map((repo) => (
               <a
                 key={repo.url}
@@ -117,7 +142,7 @@ function ProjectDetail() {
                 rel="noreferrer"
                 className="inline-flex items-center rounded-lg border border-border bg-surface-elevated px-4 py-2 text-sm font-medium text-heading transition-colors hover:border-accent/40 hover:text-accent-light"
               >
-                {repo.label} GitHub ↗
+                {repo.label.includes("GitHub") ? `${repo.label} ↗` : `${repo.label} GitHub ↗`}
               </a>
             ))}
             {project.demo && (
@@ -195,6 +220,15 @@ function ProjectDetail() {
           )}
         </motion.div>
       </motion.div>
+
+      <AnimatePresence>
+        {isVideoOpen && demoVideo && (
+          <VideoModal
+            embedSrc={demoVideo.embedSrc}
+            onClose={() => setIsVideoOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </article>
   );
 }

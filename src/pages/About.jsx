@@ -107,6 +107,46 @@ function About() {
         </motion.dl>
       </motion.div>
 
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        transition={defaultTransition}
+        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center md:p-8"
+      >
+        <div>
+          <h2 className="text-lg font-semibold text-heading">Curriculum Vitae</h2>
+          <p className="mt-1 text-sm text-text-muted">
+            A PDF of my education, experience and projects.
+          </p>
+        </div>
+        <a
+          href={site.cv}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-light"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6" />
+            <path d="M12 18v-6" />
+            <path d="M9 15l3 3 3-3" />
+          </svg>
+          Download CV
+        </a>
+      </motion.section>
+
       <section className="mt-16 md:mt-20">
         <SectionHeading eyebrow="Highlights" title="Background" />
         <motion.ul

@@ -10,4 +10,8 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
+  server: {
+    // Cloudflare quick tunnels (npx cloudflared tunnel --url http://localhost:5173)
+    allowedHosts: [".trycloudflare.com"],
+  },
 })

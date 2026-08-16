@@ -12,8 +12,10 @@ export const projects = [
             {label:"Backend", url: "https://github.com/Zohaib-software/PredictIQ-backend"}
         ],
         demo: "https://www.zgflips.com",
+        demoVideoId: "",
         documents: [
-            { label: "Final Year Project Report", file: "predictiq-report.pdf" }
+            { label: "Final Year Project Report", file: "predictiq-report.pdf" },
+            { label: "Project Presentation", file: "PredictIQ_Presentation.pptx" }
         ],
         highlights: [
             "OLS regression-based 30, 60 and 90 day net cash flow forecasting",
@@ -67,8 +69,9 @@ export const projects = [
         image: "music-review-platform.png",
         imageBg: "#1a1a24",
         stack: ["PHP", "Symfony", "Doctrine ORM", "Twig", "FOSRestBundle", "FOSOAuthServerBundle", "JMSSerializerBundle", "NelmioApiDocBundle", "Guzzle", "OAuth 2.0"],
-        github: [],
+        github: [{ label: "GitHub Repository", url: "https://github.com/Zohaib-software/Album-reviewer" }],
         demo: "",
+        demoVideoId: "https://www.loom.com/share/598ca42c7b8b488497709519cdc420a3",
         documents: [
             { label: "API Documentation & Report", file: "music-api-documentation.pdf" }
         ],
@@ -123,8 +126,9 @@ export const projects = [
         image: "chemistry-lab.png",
         imageBg: "#e3999f",
         stack: ["Kotlin", "Android Studio", "Navigation Component", "ConstraintLayout", "SharedPreferences"],
-        github: [],
+        github: [{ label: "GitHub Repository", url: "https://github.com/Zohaib-software/ChemistryLab" }],
         demo: "",
+        demoVideoId: "XlsqFnRhiBQ",
         documents: [
             { label: "Project Report", file: "chemistry-lab-report.docx" }
         ],
@@ -178,8 +182,9 @@ export const projects = [
         image: "nuclear-decay.png",
         imageBg: "#0f1424",
         stack: ["Swift", "UIKit", "SpriteKit", "CoreMotion"],
-        github: [],
+        github: [{ label: "GitHub Repository", url: "https://github.com/Zohaib-software/NuclearDecay" }],
         demo: "",
+        demoVideoId: "nJLiuLom5Ec",
         documents: [
             { label: "Project Report", file: "nuclear-decay-report.pdf" }
         ],
@@ -225,6 +230,120 @@ export const projects = [
         futureLearnings: [
             "Weighted probability modelling for more scientifically accurate gameplay",
             "Accessibility APIs within SpriteKit-based games"
+        ]
+    },
+    {
+        id: 5,
+        slug: "weatherwizard",
+        title: "WeatherWizard",
+        summary: "A JavaFX desktop app teaching KS1/KS2 weather science by dressing a character for changing conditions. Children set the weather and temperature, drag an outfit onto Bob, and learn how rain, snow and seasons actually work.",
+        image: "weatherwizard.png",
+        imageBg: "#8ecae6",
+        stack: ["Java", "JavaFX", "Maven", "MVC"],
+        github: [{ label: "GitHub Repository", url: "https://github.com/Zohaib-software/WeatherWizard" }],
+        demo: "",
+        demoVideoId: "https://www.loom.com/share/b66ade0b7a894a01ae4d533405955d4d",
+        documents: [
+            { label: "Project Report", file: "weatherwizard-report.docx" }
+        ],
+        highlights: [
+            "Educational dressing game for KS1/KS2 science: match Bob's outfit to weather and temperature to score points",
+            "MVC architecture with WeatherController coordinating a shared WeatherDataModel and a Canvas-based WeatherView",
+            "Four design patterns used together: Factory Method for outfit objects, Observer for drag-and-drop outfit changes, and Singleton for weather state, image caches and season sentences",
+            "Custom scene-level drag-and-drop onto a Canvas character, because outfits are drawn images rather than JavaFX nodes with built-in DND",
+            "Temperature and weather are coupled: rain at or below 0°C turns to snow, and snow above 0°C reverts to the previous weather",
+            "Season cycling with educational sentences and seasonal icons, plus weather-specific sound effects that stop the previous clip before playing a new one",
+            "Outfit checking against temperature and precipitation rules, with dialogue feedback, a progress bar, and a guard against scoring the same combination twice",
+            "Maven project targeting Java 11, launched through the JavaFX Maven plugin"
+        ],
+        features: [
+            "Drag-and-drop hot, cold, rainy and moderate outfits onto Bob",
+            "Interactive temperature slider with live label updates",
+            "Sunny, rainy, cloudy and snowy weather buttons with matching icons and sounds",
+            "Season cycling (Spring, Summer, Autumn, Winter) with seasonal icons and teaching sentences",
+            "Check Outfit scoring with progress and character dialogue"
+        ],
+        challenges: [
+            "Implementing drag-and-drop against Canvas-drawn outfits rather than JavaFX nodes, which meant hit-testing in scene coordinates on mouse press, drag and release",
+            "Coupling temperature to precipitation so rain and snow transitions felt physically consistent without fighting the player's weather-button choices",
+            "Stopping players from farming points by checking the same outfit, weather and temperature combination repeatedly",
+            "Keeping image loading cheap so switching outfits did not reload assets from disk on every drop"
+        ],
+        learnings: [
+            "Applying MVC, Factory, Singleton and Observer together in a small JavaFX application rather than as isolated textbook examples",
+            "Building custom input handling on top of JavaFX's scene graph and Canvas",
+            "Encoding simple domain rules (temperature thresholds, precipitation type) so the game can teach them rather than just display them",
+            "Structuring a desktop Java project with Maven and the JavaFX plugin"
+        ],
+        futureFeatures: [
+            "A wider range of weather types and outfits, including wind and mixed conditions",
+            "Difficulty modes that randomise weather and temperature instead of leaving full control to the player",
+            "Persisting high scores between sessions"
+        ],
+        futureChallenges: [
+            "Moving from a single shared singleton model to a more testable, injectable state object",
+            "Adding persistence without complicating the current in-memory game loop"
+        ],
+        futureLearnings: [
+            "Automated UI testing for JavaFX drag-and-drop interactions",
+            "Accessibility for a canvas-heavy educational interface"
+        ]
+    },
+    {
+        id: 6,
+        slug: "ecobuddy",
+        title: "EcoBuddy",
+        summary: "A PHP MVC web app for discovering eco-friendly facilities on an interactive Leaflet map. Users search, browse and review listings; managers add, edit and remove facilities from an admin dashboard. Built with AJAX, JSON and SQLite.",
+        image: "ecobuddy.png",
+        imageBg: "#000000",
+        stack: ["PHP", "SQLite", "PDO", "JavaScript", "AJAX", "Leaflet", "HTML", "CSS"],
+        github: [{ label: "GitHub Repository", url: "https://github.com/Zohaib-software/EcoBuddy" }],
+        demo: "",
+        demoVideoId: "https://www.loom.com/share/838aa2ba6e074fa48b9ef0ff844b6fb0",
+        documents: [
+            { label: "Project Report", file: "ecobuddy-report.docx" }
+        ],
+        highlights: [
+            "PHP MVC app for finding eco-friendly facilities, with a searchable Leaflet map and a paginated browse table",
+            "SQLite accessed through a Singleton PDO connection and a DAO layer for facilities, categories, reviews and users",
+            "Live AJAX search returning JSON, with query sanitisation, a 50-character limit, rejection of LIKE-only wildcard queries, and debounced input",
+            "Pagination at five records per page on both the browse table and search results",
+            "Role-based access: managers can create, edit and delete listings; logged-in users can leave review comments",
+            "CSRF tokens on review submissions, HttpOnly, Secure and SameSite session cookies, prepared statements, and HTML escaping in dynamically rendered tables",
+            "Leaflet markers stay linked to a sidebar facility list, so clicking a listing focuses its pin and vice versa",
+            "A User DAO already implements password_verify() against hashed passwords, though the login controller still used plaintext comparison at this stage of the assignment"
+        ],
+        features: [
+            "Interactive map of eco facilities with latitude/longitude markers",
+            "Keyword and category search across the facility catalogue",
+            "Paginated browse table with live AJAX updates",
+            "Manager dashboard for adding, editing and deleting facilities",
+            "Logged-in review comments on individual facilities"
+        ],
+        challenges: [
+            "Keeping map markers, the sidebar list and the paginated table in sync when search results change over AJAX",
+            "Enforcing manager-only routes while still letting ordinary users log in to leave reviews",
+            "Sanitising search input so SQL LIKE wildcards could not be used to dump the whole catalogue",
+            "Password hashing was implemented in the User DAO but not wired into the login controller, which still compared plaintext for the assignment stage"
+        ],
+        learnings: [
+            "Structuring a PHP app as MVC with a Singleton database and DAO models rather than mixing SQL into views",
+            "Using AJAX and JSON so search and pagination do not require full page reloads",
+            "Layering CSRF protection, session cookie flags, prepared statements and output escaping rather than treating security as a single check",
+            "Integrating Leaflet into a server-rendered PHP front end"
+        ],
+        futureFeatures: [
+            "Switching login to password_verify() and storing only hashed passwords",
+            "Per-user reviews instead of a single status comment per facility",
+            "Geolocation so the map can centre on the visitor and sort facilities by distance"
+        ],
+        futureChallenges: [
+            "Migrating from SQLite to a multi-user database if the app were deployed beyond coursework",
+            "Adding facility images, which the table currently shows as a placeholder"
+        ],
+        futureLearnings: [
+            "Proper password hashing and session regeneration on login",
+            "Geospatial queries for nearby facilities"
         ]
     }
 ];
