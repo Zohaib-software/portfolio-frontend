@@ -11,7 +11,7 @@ export const projects = [
             {label: "Frontend", url: "https://github.com/Zohaib-software/PredictIQ-frontend"},
             {label:"Backend", url: "https://github.com/Zohaib-software/PredictIQ-backend"}
         ],
-        demo: "https://www.zgflips.com",
+        demo: "https://predict-iq.zgflips.com/",
         demoVideoId: "",
         documents: [
             { label: "Final Year Project Report", file: "predictiq-report.pdf" },
